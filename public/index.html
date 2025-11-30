@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Expense Calculator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-3d">Expanse<span class="logo-dot">•</span></div>
+    <nav class="nav">
+      <button id="nav-home" class="nav-btn active">Home</button>
+      <button id="nav-current" class="nav-btn">Current Month</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container">
+    <!-- Home View -->
+    <section id="view-home" class="view">
+      <h2>Summary</h2>
+      <div id="year-select" class="card">
+        <label for="year">Select year:</label>
+        <select id="year"></select>
+        <button id="btn-year-refresh">Refresh</button>
+      </div>
+
+      <div id="year-summary" class="grid"></div>
+    </section>
+
+    <!-- Current Month View -->
+    <section id="view-current" class="view hidden">
+      <div class="month-controls card">
+        <div>
+          <label for="monthPicker">Year/Month</label>
+          <input id="monthPicker" type="month" />
+        </div>
+        <div>
+          <label for="incomeInput">Income</label>
+          <input id="incomeInput" type="number" step="0.01" />
+          <button id="saveIncome">Save Income</button>
+        </div>
+      </div>
+
+      <div class="card expenses-card">
+        <h3>Expenses</h3>
+        <form id="addExpenseForm" class="row">
+          <input id="expDesc" placeholder="Description" required />
+          <input id="expAmt" placeholder="Amount" type="number" step="0.01" required />
+          <button type="submit">Add</button>
+        </form>
+
+        <ul id="expenseList" class="expense-list"></ul>
+
+        <div class="balance-row">
+          <div>Income: <span id="displayIncome">0</span></div>
+          <div>Total Expenses: <span id="displayExpenses">0</span></div>
+          <div>Balance: <span id="displayBalance">0</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made by Vidhya Sakar I <span class="heart">♥</span></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
